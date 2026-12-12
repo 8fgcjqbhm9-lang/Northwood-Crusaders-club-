@@ -1,0 +1,48 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('header');
+  let lastScrollY = 0;
+
+  if (header) {
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY > lastScrollY && currentScrollY > 120) {
+        header.classList.add('header-hidden');
+        header.style.setProperty('position', 'fixed', 'important');
+        header.style.setProperty('top', `-${header.offsetHeight + 32}px`, 'important');
+        header.style.setProperty('opacity', '0', 'important');
+        header.style.setProperty('pointer-events', 'none', 'important');
+      } else if (currentScrollY < lastScrollY) {
+        header.classList.remove('header-hidden');
+        header.style.removeProperty('position');
+        header.style.removeProperty('top');
+        header.style.removeProperty('opacity');
+        header.style.removeProperty('pointer-events');
+      }
+
+      lastScrollY = Math.max(currentScrollY, 0);
+    }, { passive: true });
+  }
+
+  const navigationLabels = {
+    'info-events.html': 'Updates',
+    'fixtures-results.html': 'Fixtures',
+    'club-history.html': 'History'
+  };
+
+  document.querySelectorAll('header nav a[href]').forEach((link) => {
+    const page = link.getAttribute('href');
+    if (navigationLabels[page]) {
+      link.textContent = navigationLabels[page];
+    }
+  });
+
+  if (document.querySelector('.member-cta')) return;
+
+  const link = document.createElement('a');
+  link.className = 'member-cta';
+  link.href = 'club-memberships.html';
+  link.textContent = 'Become a member';
+  link.setAttribute('aria-label', 'Become a member of Northwood Crusaders');
+  document.body.appendChild(link);
+});
