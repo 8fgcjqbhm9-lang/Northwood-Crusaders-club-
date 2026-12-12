@@ -130,15 +130,23 @@ header > nav a[href="fixtures-results.html"] {
 }
 
 @media (max-width: 760px) {
+  html,
+  body {
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
   header {
-    position: sticky !important;
-    top: 8px;
+    position: relative !important;
+    top: auto;
     width: 100% !important;
     grid-template-columns: minmax(0, 1fr) !important;
     justify-items: center !important;
     align-items: stretch !important;
     gap: 10px !important;
     padding: 14px !important;
+    backdrop-filter: none !important;
   }
 
   header > .brand {
@@ -197,8 +205,10 @@ header > nav a[href="fixtures-results.html"] {
 
 @media (max-width: 760px) {
   .member-cta {
+    position: absolute;
     right: 14px;
-    bottom: 14px;
+    top: 14px;
+    bottom: auto;
     min-height: 44px;
     padding: 0 14px;
     font-size: 0.7rem;
