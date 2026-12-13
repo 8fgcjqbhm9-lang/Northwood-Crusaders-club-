@@ -133,7 +133,6 @@ header > nav a[href="fixtures-results.html"] {
   html,
   body {
     overflow-x: hidden;
-    overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
   }
 

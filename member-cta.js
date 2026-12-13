@@ -1,9 +1,24 @@
 document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('header');
+  const desktopHeader = window.matchMedia('(min-width: 761px)');
   let lastScrollY = 0;
+
+  const resetHeader = () => {
+    header.classList.remove('header-hidden');
+    header.style.removeProperty('position');
+    header.style.removeProperty('top');
+    header.style.removeProperty('opacity');
+    header.style.removeProperty('pointer-events');
+  };
 
   if (header) {
     window.addEventListener('scroll', () => {
+      if (!desktopHeader.matches) {
+        resetHeader();
+        lastScrollY = Math.max(window.scrollY, 0);
+        return;
+      }
+
       const currentScrollY = window.scrollY;
 
       if (currentScrollY > lastScrollY && currentScrollY > 120) {
@@ -13,15 +28,16 @@ document.addEventListener('DOMContentLoaded', () => {
         header.style.setProperty('opacity', '0', 'important');
         header.style.setProperty('pointer-events', 'none', 'important');
       } else if (currentScrollY < lastScrollY) {
-        header.classList.remove('header-hidden');
-        header.style.removeProperty('position');
-        header.style.removeProperty('top');
-        header.style.removeProperty('opacity');
-        header.style.removeProperty('pointer-events');
+        resetHeader();
       }
 
       lastScrollY = Math.max(currentScrollY, 0);
     }, { passive: true });
+
+    desktopHeader.addEventListener('change', (event) => {
+      if (!event.matches) resetHeader();
+      lastScrollY = Math.max(window.scrollY, 0);
+    });
   }
 
   const navigationLabels = {
