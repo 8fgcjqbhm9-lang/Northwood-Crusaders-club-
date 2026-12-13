@@ -216,10 +216,10 @@ header > nav a[href="fixtures-results.html"] {
 
 @media (max-width: 760px) {
   .member-cta {
-    position: absolute;
+    position: fixed;
     right: 14px;
-    top: 14px;
-    bottom: auto;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    top: auto;
     min-height: 44px;
     padding: 0 14px;
     font-size: 0.7rem;
