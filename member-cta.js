@@ -53,12 +53,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  if (document.querySelector('.member-cta')) return;
-
-  const link = document.createElement('a');
-  link.className = 'member-cta';
-  link.href = 'club-memberships.html';
-  link.textContent = 'Become a member';
-  link.setAttribute('aria-label', 'Become a member of Northwood Crusaders');
-  document.body.appendChild(link);
 });
